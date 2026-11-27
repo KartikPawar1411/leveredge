@@ -1,8 +1,8 @@
-﻿# LeverEdge â€” Resume-Ready Project Description
+# LeverEdge — Resume-Ready Project Description
 
 ## Paste-ready resume entry
 
-**LeverEdge â€” LBO and Private Equity Investment Modeling Platform** | Python, pandas, SciPy, Streamlit, Excel | `github.com/KartikPawar1411/leveredge`
+**LeverEdge — LBO and Private Equity Investment Modeling Platform** | Python, pandas, SciPy, Streamlit, Excel | `github.com/KartikPawar1411/leveredge`
 
 - Built an end-to-end leveraged buyout model (entry valuation, reconciled Sources and Uses, three-tranche debt schedule with cash sweep, exit and sponsor returns) with a Streamlit dashboard and 80 automated tests, including hand-calculated reference cases.
 - Generated a 13-sheet Excel LBO model with live formulas whose IRR, MOIC and net debt match the Python engine to six decimals when recalculated in Excel, plus an Investment Committee memo whose recommendation is computed from model outputs.
