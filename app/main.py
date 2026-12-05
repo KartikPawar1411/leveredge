@@ -44,9 +44,9 @@ st.markdown("""
 <style>
   .block-container {padding-top: 2.2rem; max-width: 1500px;}
   [data-testid="stMetricValue"] {font-size: 1.55rem;}
-  [data-testid="stMetric"] {background: #fcfcfb; border: 1px solid rgba(11,11,11,.10); border-radius: 8px; padding: 10px 14px;}
-  .le-banner {background:#FDF1E7; border-left:4px solid #C55A11; padding:8px 14px; border-radius:4px; color:#7A3A0A; font-size:.9rem; margin-bottom:.6rem;}
-  .le-verdict {background:#1F3864; color:white; padding:12px 16px; border-radius:6px; margin:.4rem 0 .8rem 0;}
+  [data-testid="stMetric"] {background: #FFFFFF; border: 1px solid rgba(11,11,11,.10); border-radius: 8px; padding: 10px 14px;}
+  .le-banner {background:#EEF2F7; border-left:4px solid #1F5AA6; padding:8px 14px; border-radius:4px; color:#0A2540; font-size:.9rem; margin-bottom:.6rem;}
+  .le-verdict {background:#0A2540; color:white; padding:12px 16px; border-radius:6px; margin:.4rem 0 .8rem 0;}
   .le-verdict b {font-size:1.05rem;}
 </style>""", unsafe_allow_html=True)
 

@@ -12,17 +12,17 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
-SURFACE = "#fcfcfb"
-INK, INK2, MUTED = "#0b0b0b", "#52514e", "#898781"
-GRID, AXIS = "#e1e0d9", "#c3c2b7"
-BLUE, ORANGE, AQUA, YELLOW = "#2a78d6", "#eb6834", "#1baf7a", "#eda100"
-GOOD, CRITICAL = "#0ca30c", "#d03b3b"
-NEUTRAL = "#898781"
+SURFACE = "#FFFFFF"
+INK, INK2, MUTED = "#0A2540", "#3F4A5A", "#5E6878"
+GRID, AXIS = "#E3E8EF", "#C3CCD8"
+BLUE, ORANGE, AQUA, YELLOW = "#1F5AA6", "#7F9CC2", "#0A2540", "#A9C1E0"
+GOOD, CRITICAL = "#2E7D5B", "#B42318"
+NEUTRAL = "#5E6878"
 TRANCHE_COLOURS = {"senior": BLUE, "sub": ORANGE, "revolver": AQUA}
 TRANCHE_NAMES = {"senior": "Senior term loan", "sub": "Subordinated debt", "revolver": "Revolver"}
 SCENARIO_COLOURS = {"Bull": AQUA, "Base": BLUE, "Bear": ORANGE}
-DIVERGING = [[0.0, "#d03b3b"], [0.25, "#eda3a0"], [0.5, "#f0efec"], [0.75, "#86b6ef"], [1.0, "#1c5cab"]]
-SEQUENTIAL = [[0.0, "#cde2fb"], [0.5, "#5598e7"], [1.0, "#104281"]]
+DIVERGING = [[0.0, "#B42318"], [0.25, "#E8B4AE"], [0.5, "#F3F5F8"], [0.75, "#A9C1E0"], [1.0, "#1F5AA6"]]
+SEQUENTIAL = [[0.0, "#DCE6F2"], [0.5, "#4D7AB5"], [1.0, "#0A2540"]]
 FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif'
 
 
@@ -96,7 +96,7 @@ def debt_service_chart(ds, years: int) -> go.Figure:
 def capital_structure_chart(su) -> go.Figure:
     parts = [("Senior term loan", su.senior_debt, BLUE), ("Subordinated debt", su.sub_debt, ORANGE),
              ("Revolver", su.revolver_draw, AQUA), ("Rollover equity", su.rollover_equity, YELLOW),
-             ("Sponsor equity", su.sponsor_equity, "#6250d6")]
+             ("Sponsor equity", su.sponsor_equity, "#5E6878")]
     total = su.total_debt + su.total_equity
     fig = go.Figure()
     for name, v, c in parts:
@@ -104,7 +104,7 @@ def capital_structure_chart(su) -> go.Figure:
             fig.add_trace(go.Bar(y=["Capitalisation"], x=[v], name=name, orientation="h",
                                  marker=dict(color=c, line=dict(color=SURFACE, width=2)),
                                  text=[f"{v / total:.0%}"], textposition="inside", insidetextanchor="middle",
-                                 textfont=dict(color="#0b0b0b" if c == YELLOW else "white"),
+                                 textfont=dict(color="#0A2540" if c in (YELLOW, ORANGE) else "white"),
                                  hovertemplate=f"<b>{name}</b><br>{v:,.1f} ({v / total:.1%}; {v / su.entry_ebitda:.2f}x EBITDA)<extra></extra>"))
     fig.update_layout(barmode="stack")
     _layout(fig, "Capital structure at close", height=190)

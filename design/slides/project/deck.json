@@ -1,0 +1,55 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-05T11:47:55Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "LeverEdge - Meridian Flow Controls LBO (synthetic)",
+ "order": [
+  "cover",
+  "summary",
+  "sources",
+  "operations",
+  "debt",
+  "returns",
+  "attribution",
+  "entry",
+  "drivers",
+  "scenarios",
+  "recommendation",
+  "method"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Deal and structure",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Operations, debt and returns",
+   "start": "operations"
+  },
+  "s3": {
+   "description": "Sensitivity and scenarios",
+   "start": "entry"
+  },
+  "s4": {
+   "description": "Recommendation",
+   "start": "recommendation"
+  }
+ },
+ "faces": {
+  "plex": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

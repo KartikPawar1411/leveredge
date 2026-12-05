@@ -1,9 +1,9 @@
 # LeverEdge | LBO modeling platform
 
 [![tests](https://github.com/KartikPawar1411/leveredge/actions/workflows/tests.yml/badge.svg)](https://github.com/KartikPawar1411/leveredge/actions/workflows/tests.yml)
-![Python](https://img.shields.io/badge/python-3.12%2B-1F3864)
-![demo deal](https://img.shields.io/badge/demo_deal-18.1%25_IRR_%7C_2.30x_MOIC-2E7D7A)
-![tests](https://img.shields.io/badge/pytest-80_tests-1F3864)
+![Python](https://img.shields.io/badge/python-3.12%2B-0A2540)
+![demo deal](https://img.shields.io/badge/demo_deal-18.1%25_IRR_%7C_2.30x_MOIC-1F5AA6)
+![tests](https://img.shields.io/badge/pytest-80_tests-0A2540)
 ![Lint](https://img.shields.io/badge/lint-ruff-2a78d6)
 ![License](https://img.shields.io/badge/license-MIT-898781)
 
@@ -24,6 +24,7 @@
 | [**IC memo**](docs/samples/LeverEdge_IC_Report_demo.pdf) | Eight-page Investment Committee memorandum whose recommendation is computed from the model outputs |
 | [**Formulas**](docs/FORMULAS.md) | Every formula in calculation order, plus a fully hand-calculated reference deal |
 | [**Interview Q&A**](docs/INTERVIEW_QA.md) | 25 technical LBO interview questions answered with this model |
+| [**Slide deck and one-pager**](design/) | 12-slide web deck, IC one-pager and a dashboard redesign, rebuilt from the model by `design/build_design.py` |
 
 > **The demo company is synthetic.** "Meridian Flow Controls (SYNTHETIC DEMO)" is invented. No figure in this project describes a real company, and nothing here is investment advice.
 
@@ -104,6 +105,18 @@ All of these are computed by the engine for the demo inputs. None of them is fix
 | **Problems are flagged, not absorbed.** | Liquidity shortfalls, unfunded maturities, covenant breaches and equity wipe-outs raise explicit flags. Infeasible structures return an error or `n/a`. |
 | **Leverage is explained, not assumed.** | The unlevered company-level IRR is reported beside the sponsor IRR, so the contribution of debt is a number (here +4.1 points). |
 | **Ten reconciliation checks on every run.** | Sources equal uses, both valuation bridges tie, no negative debt, revolver within commitment, minimum cash held, attribution adds up. The Excel Model Checks sheet repeats them with live formulas. |
+
+## Presentation design
+
+`design/` adds a presentation layer in the same navy and blue palette as the dashboard, Excel model and IC memo.
+`python design/build_design.py` regenerates all of it from the live demo model:
+
+- `design/slides/project/`: a 12-slide web deck (one HTML file per slide plus a shared `deck.css`)
+- `design/canvas/project/`: an investment committee one-pager (`Main.dc.html`) and a dashboard redesign (`Dashboard.dc.html`)
+
+| One-pager | Deck |
+|---|---|
+| ![IC one-pager](design/preview/one_pager.png) | ![Deck slides](design/preview/deck_slides_1.png) |
 
 ## Quick start
 

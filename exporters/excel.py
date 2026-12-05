@@ -167,12 +167,12 @@ class _Sheet:
         for s in self.specs:
             r = s["row"]
             if s["t"] == "title":
-                ws.write_string(r, 0, s["text"], b.fmt("text", bold=True, font_size=14, align="left", font_color="#1F3864"))
+                ws.write_string(r, 0, s["text"], b.fmt("text", bold=True, font_size=14, align="left", font_color="#0A2540"))
             elif s["t"] == "note":
-                ws.write_string(r, 0, s["text"], b.fmt("text", align="left", italic=True, font_color="#595959"))
+                ws.write_string(r, 0, s["text"], b.fmt("text", align="left", italic=True, font_color="#3F4A5A"))
             elif s["t"] == "section":
-                hf = b.fmt("text", bold=True, bg_color="#1F3864", font_color="#FFFFFF", align="left")
-                hr = b.fmt("text", bold=True, bg_color="#1F3864", font_color="#FFFFFF", align="right")
+                hf = b.fmt("text", bold=True, bg_color="#0A2540", font_color="#FFFFFF", align="left")
+                hr = b.fmt("text", bold=True, bg_color="#0A2540", font_color="#FFFFFF", align="right")
                 ws.write_string(r, 0, s["text"], hf)
                 heads = s["cols"] or (["Close"] + [f"Year {t}" for t in range(1, HORIZON + 1)] if s["years"] else [])
                 for c in range(1, C0 + HORIZON + 1):
@@ -180,13 +180,13 @@ class _Sheet:
                     ws.write_string(r, c, heads[i] if 0 <= i < len(heads) else "", hr)
             elif s["t"] == "scalar":
                 ws.write_string(r, 0, s["label"], b.fmt("text", bold=s["bold"], top=s["top"], align="left"))
-                ws.write_string(r, 1, s["unit"], b.fmt("text", top=s["top"], align="left", font_color="#7F7F7F"))
+                ws.write_string(r, 1, s["unit"], b.fmt("text", top=s["top"], align="left", font_color="#5E6878"))
                 self._put(r, C0, s["value"], b.fmt(s["kind"], s["style"], s["bold"], s["top"]))
                 for (c, v, k, st) in s["extra"]:
                     self._put(r, c, v, b.fmt(k, st, s["bold"], s["top"]))
             elif s["t"] == "years":
                 ws.write_string(r, 0, s["label"], b.fmt("text", bold=s["bold"], top=s["top"], align="left"))
-                ws.write_string(r, 1, s["unit"], b.fmt("text", top=s["top"], align="left", font_color="#7F7F7F"))
+                ws.write_string(r, 1, s["unit"], b.fmt("text", top=s["top"], align="left", font_color="#5E6878"))
                 f = b.fmt(s["kind"], s["style"], s["bold"], s["top"])
                 if s["t0"] is not None:
                     self._put(r, C0, s["t0"], f)
@@ -599,14 +599,14 @@ def build_workbook(result: LBOResult, scenario_specs: dict[str, ScenarioSpec] | 
 # --------------------------------------------------------------------------- #
 def _historicals(B: _Book, ws: Any, a: LBOAssumptions, tag: str) -> None:
     hist = a.company.historicals
-    ws.write_string(0, 0, "Historical Financials", B.fmt("text", bold=True, font_size=14, align="left", font_color="#1F3864"))
+    ws.write_string(0, 0, "Historical Financials", B.fmt("text", bold=True, font_size=14, align="left", font_color="#0A2540"))
     ws.write_string(1, 0, f"{tag}Inputs as supplied; EBIT, growth and margins are formulas.",
-                    B.fmt("text", align="left", italic=True, font_color="#595959"))
+                    B.fmt("text", align="left", italic=True, font_color="#3F4A5A"))
     if not hist:
         ws.write_string(3, 0, "No historical financial statements were supplied.", B.fmt("text", align="left"))
         return
-    hf = B.fmt("text", bold=True, bg_color="#1F3864", font_color="#FFFFFF", align="left")
-    hr = B.fmt("text", bold=True, bg_color="#1F3864", font_color="#FFFFFF", align="right")
+    hf = B.fmt("text", bold=True, bg_color="#0A2540", font_color="#FFFFFF", align="left")
+    hr = B.fmt("text", bold=True, bg_color="#0A2540", font_color="#FFFFFF", align="right")
     ws.write_string(3, 0, "Fiscal year", hf)
     ws.write_string(3, 1, "", hf)
     n = len(hist)
@@ -643,14 +643,14 @@ def _historicals(B: _Book, ws: Any, a: LBOAssumptions, tag: str) -> None:
 
 
 def _grid(B: _Book, ws: Any, r: int, title: str, df: Any, kind: str) -> int:
-    hf = B.fmt("text", bold=True, bg_color="#1F3864", font_color="#FFFFFF", align="left")
-    hr = B.fmt("text", bold=True, bg_color="#1F3864", font_color="#FFFFFF", align="right")
+    hf = B.fmt("text", bold=True, bg_color="#0A2540", font_color="#FFFFFF", align="left")
+    hr = B.fmt("text", bold=True, bg_color="#0A2540", font_color="#FFFFFF", align="right")
     ws.write_string(r, 0, title, hf)
     ws.write_string(r, 1, "", hf)
     for j, c in enumerate(df.columns):
         ws.write_string(r, C0 + j, str(c), hr)
     ws.write_string(r + 1, 0, f"Rows: {df.index.name}  |  Columns: {df.columns.name}",
-                    B.fmt("text", align="left", italic=True, font_color="#595959"))
+                    B.fmt("text", align="left", italic=True, font_color="#3F4A5A"))
     for i, idx in enumerate(df.index):
         rr = r + 2 + i
         ws.write_string(rr, 0, str(idx), B.fmt("text", bold=True, align="left"))
@@ -661,7 +661,7 @@ def _grid(B: _Book, ws: Any, r: int, title: str, df: Any, kind: str) -> int:
             else:
                 ws.write_number(rr, C0 + j, v, B.fmt(kind, "static"))
     ws.conditional_format(r + 2, C0, r + 1 + len(df.index), C0 + df.shape[1] - 1,
-                          {"type": "3_color_scale", "min_color": "#F4B183", "mid_color": "#FFFFFF", "max_color": "#9DC3E6"})
+                          {"type": "3_color_scale", "min_color": "#E8B4AE", "mid_color": "#FFFFFF", "max_color": "#A9C1E0"})
     return r + 2 + len(df.index) + 2
 
 
@@ -674,7 +674,7 @@ def _sensitivity(B: _Book, ws_irr: Any, ws_moic: Any, a: LBOAssumptions, ref: LB
         ws.set_column(1, 1, 9)
         ws.set_column(2, 12, 11)
         name = "IRR" if which == 2 else "MOIC"
-        ws.write_string(0, 0, f"{name} Sensitivity", B.fmt("text", bold=True, font_size=14, align="left", font_color="#1F3864"))
+        ws.write_string(0, 0, f"{name} Sensitivity", B.fmt("text", bold=True, font_size=14, align="left", font_color="#0A2540"))
         ws.write_string(1, 0, "STATIC ENGINE OUTPUT: each cell is a full rerun of the Python model (sources and uses, debt "
                               "schedule, exit, returns). Cells do not update when workbook inputs change.",
                         B.fmt("text", align="left", italic=True, font_color="#7030A0"))
@@ -695,11 +695,11 @@ def _scenarios(B: _Book, ws: Any, a: LBOAssumptions, specs: dict[str, ScenarioSp
     ws.set_column(0, 0, 46)
     ws.set_column(1, 1, 9)
     ws.set_column(2, 8, 16)
-    ws.write_string(0, 0, "Scenario Analysis", B.fmt("text", bold=True, font_size=14, align="left", font_color="#1F3864"))
+    ws.write_string(0, 0, "Scenario Analysis", B.fmt("text", bold=True, font_size=14, align="left", font_color="#0A2540"))
     ws.write_string(1, 0, "STATIC ENGINE OUTPUT: each scenario is a full rerun of the Python model on adjusted assumptions.",
                     B.fmt("text", align="left", italic=True, font_color="#7030A0"))
-    hf = B.fmt("text", bold=True, bg_color="#1F3864", font_color="#FFFFFF", align="left")
-    hr = B.fmt("text", bold=True, bg_color="#1F3864", font_color="#FFFFFF", align="right")
+    hf = B.fmt("text", bold=True, bg_color="#0A2540", font_color="#FFFFFF", align="left")
+    hr = B.fmt("text", bold=True, bg_color="#0A2540", font_color="#FFFFFF", align="right")
     names = list(specs)
     ws.write_string(3, 0, "Scenario adjustments versus base assumptions", hf)
     ws.write_string(3, 1, "", hf)

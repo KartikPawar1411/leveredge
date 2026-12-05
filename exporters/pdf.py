@@ -24,11 +24,11 @@ from scenarios.scenarios import ScenarioOutcome, run_scenarios, scenario_summary
 from scenarios.sensitivity import HEATMAPS, PARAMETERS, sensitivity_1d, sensitivity_2d
 from transaction.model import LBOResult
 
-NAVY = colors.HexColor("#1F3864")
-BLUE = colors.HexColor("#2E75B6")
-TEAL = colors.HexColor("#5B9BD5")
-SAND = colors.HexColor("#C9A227")
-GREY = colors.HexColor("#595959")
+NAVY = colors.HexColor("#0A2540")
+BLUE = colors.HexColor("#1F5AA6")
+TEAL = colors.HexColor("#7F9CC2")
+SAND = colors.HexColor("#A9C1E0")
+GREY = colors.HexColor("#3F4A5A")
 LIGHT = colors.HexColor("#EEF2F7")
 
 _ss = getSampleStyleSheet()
@@ -87,7 +87,7 @@ def _bar_chart(title: str, cats: list[str], series: list[tuple[str, list[float],
     bc.categoryAxis.labels.fontSize = 6.5
     bc.valueAxis.labels.fontSize = 6.5
     bc.valueAxis.valueMin = 0
-    bc.valueAxis.gridStrokeColor = colors.HexColor("#DDDDDD")
+    bc.valueAxis.gridStrokeColor = colors.HexColor("#D0D7E1")
     bc.valueAxis.visibleGrid = True
     bc.valueAxis.strokeColor = colors.white
     bc.valueAxis.labelTextFormat = lambda v: f"{v:,.0f}"
@@ -111,7 +111,7 @@ def _bar_chart(title: str, cats: list[str], series: list[tuple[str, list[float],
 def _heat_colour(v: float, target: float) -> colors.Color:
     """Diverging blue (above target) / orange (below) scale centred on the hurdle."""
     if math.isnan(v):
-        return colors.HexColor("#F2F2F2")
+        return colors.HexColor("#EEF2F7")
     x = max(-1.0, min(1.0, (v - target) / 0.12))
     if x >= 0:
         return colors.Color(1 - 0.55 * x, 1 - 0.32 * x, 1 - 0.08 * x)
@@ -203,7 +203,7 @@ def build_ic_report(
     if illustrative:
         add(Paragraph("<b>ILLUSTRATIVE OUTPUT.</b> The target is a fictional company created for demonstration. No figure in "
                       "this report describes a real business or constitutes investment advice.",
-                      ParagraphStyle("W", parent=BODY, textColor=colors.HexColor("#9C2B00"), backColor=colors.HexColor("#FDF1E7"),
+                      ParagraphStyle("W", parent=BODY, textColor=colors.HexColor("#8A1C13"), backColor=colors.HexColor("#F8E9E7"),
                                      borderPadding=5, spaceBefore=4, spaceAfter=8)))
     add(Paragraph("1. Transaction overview", H1))
     add(Paragraph(
