@@ -32,7 +32,9 @@ GREY = colors.HexColor("#3F4A5A")
 LIGHT = colors.HexColor("#EEF2F7")
 
 _ss = getSampleStyleSheet()
-H1 = ParagraphStyle("H1", parent=_ss["Heading1"], fontName="Helvetica-Bold", fontSize=13, textColor=NAVY, spaceBefore=10, spaceAfter=5)
+# section headings: white on a navy bar, pitchbook style
+H1 = ParagraphStyle("H1", parent=_ss["Heading1"], fontName="Helvetica-Bold", fontSize=11, leading=14, textColor=colors.white,
+                    backColor=NAVY, borderPadding=(3, 4, 3, 4), spaceBefore=14, spaceAfter=8)
 BODY = ParagraphStyle("Body", parent=_ss["BodyText"], fontName="Helvetica", fontSize=9, leading=12.5)
 SMALL = ParagraphStyle("Small", parent=BODY, fontSize=7.5, textColor=GREY, leading=10)
 BUL = ParagraphStyle("Bul", parent=BODY, leftIndent=10, bulletIndent=0, spaceAfter=2)
@@ -182,6 +184,11 @@ def build_ic_report(
         canvas.saveState()
         canvas.setFillColor(NAVY)
         canvas.rect(0, A4[1] - 12 * mm, A4[0], 12 * mm, stroke=0, fill=1)
+        canvas.setFillColor(BLUE)
+        canvas.rect(0, A4[1] - 12 * mm - 1.6, A4[0], 1.6, stroke=0, fill=1)
+        canvas.setStrokeColor(colors.HexColor("#D0D7E1"))
+        canvas.setLineWidth(0.5)
+        canvas.line(18 * mm, 14 * mm, A4[0] - 18 * mm, 14 * mm)
         canvas.setFillColor(colors.white)
         canvas.setFont("Helvetica-Bold", 9)
         canvas.drawString(18 * mm, A4[1] - 8 * mm, "LeverEdge  |  Investment Committee Memorandum")
@@ -192,14 +199,14 @@ def build_ic_report(
         foot = ("ILLUSTRATIVE ONLY - synthetic demonstration company; not investment advice."
                 if illustrative else "Model output based on user-supplied assumptions; not investment advice.")
         canvas.drawString(18 * mm, 10 * mm, foot)
-        canvas.drawRightString(A4[0] - 18 * mm, 10 * mm, f"Page {canvas.getPageNumber()}")
+        canvas.drawRightString(A4[0] - 18 * mm, 10 * mm, f"For discussion purposes only  |  Page {canvas.getPageNumber()}")
         canvas.restoreState()
 
     S: list = []
     add = S.append
 
     # 1 ------------------------------------------------------------ overview
-    add(Paragraph(f"Proposed leveraged buyout of {co.name}", ParagraphStyle("T", parent=H1, fontSize=16, spaceAfter=3)))
+    add(Paragraph(f"Proposed leveraged buyout of {co.name}", ParagraphStyle("T", parent=H1, fontSize=16, leading=20, textColor=NAVY, backColor=None, spaceBefore=4, spaceAfter=3)))
     if illustrative:
         add(Paragraph("<b>ILLUSTRATIVE OUTPUT.</b> The target is a fictional company created for demonstration. No figure in "
                       "this report describes a real business or constitutes investment advice.",

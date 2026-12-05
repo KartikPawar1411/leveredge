@@ -120,7 +120,7 @@ stack = [("Senior", su.senior_debt / total_src * 100, K.NAVY), ("Sub", su.sub_de
 scen_tbl = (["Case", "IRR", "MOIC", "Exit lev.", "Flags"], [[c, f"{sc.loc['Gross IRR', c]:.1%}", f"{sc.loc['MOIC (x)', c]:.2f}x", f"{sc.loc['Exit leverage (x)', c]:.1f}x",
                                                          f"{int(sc.loc['Critical risk flags', c])}"] for c in ("Bull", "Base", "Bear")])
 debt_tbl = (["Year", "Total debt", "Leverage", "DSCR"], [[years[i], f1(ds.total_debt[i]), f"{ds.leverage[i]:.1f}x", "" if i == 0 else f"{ds.dscr[i]:.2f}x"] for i in range(n)])
-onepager = {"page_title": "LeverEdge deal summary", "h": 1280, "board": "IC one-pager", "eyebrow": "LeverEdge · Investment committee summary",
+onepager = {"page_title": "LeverEdge deal summary", "h": 980, "board": "IC one-pager", "eyebrow": "LeverEdge · Investment committee summary",
             "title": "Meridian Flow Controls: buyout at 10.0x with 5.5x leverage", "subline": "Synthetic industrial flow-control company · 5-year hold · exit at entry multiple",
             "rec_title": "Verdict", "rec_lines": [("Marginal:", "renegotiate terms"), ("Clears 20%", f"at {be:.2f}x entry or below")],
             "kpis": kp_one,
@@ -137,7 +137,7 @@ onepager = {"page_title": "LeverEdge deal summary", "h": 1280, "board": "IC one-
             "boxes": [("Conditions", f"Price at or below {be:.2f}x · exit underwritten at entry multiple · margin plan confirmed"),
                       ("Covenants", "Widen interest-coverage headroom: the bear case breaches 1.75x in years 1 to 3")],
             "foot": FOOT}
-dash = {"page_title": "LeverEdge dashboard redesign", "h": 1320, "brand": "LeverEdge · LBO platform", "tag": "Synthetic demo",
+dash = {"page_title": "LeverEdge dashboard redesign", "h": 1110, "brand": "LeverEdge · LBO platform", "tag": "Synthetic demo",
         "toggles": ["Base", "Bull", "Bear"], "toggle_label": "Scenario",
         "nav": ["Overview", "Entry and S&U", "Operating model", "Debt", "Exit and returns", "Sensitivity", "Scenarios", "Advanced", "Risk and checks", "Export"],
         "side_note": ("Model checks", f"{sum(ok for ok, _ in r.checks().values())} of {len(r.checks())} passing", "Sources equal uses, debt schedule ties, IRR equals XIRR"),
