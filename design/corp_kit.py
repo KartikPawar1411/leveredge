@@ -294,13 +294,13 @@ def onepager_html(o):
                      f'<p style="margin: 0; font-size: 11px; color: {BODY}">{e(c)}</p></div>' for i, (a, b, c) in enumerate(o["risks"])) + "</div></div>\n")
     notes = ""
     if o.get("boxes"):
-        notes = (f'<div style="display: flex; flex-direction: column; gap: 4px">' + "".join(
+        notes = ('<div style="display: flex; flex-direction: column; gap: 4px">' + "".join(
             f'<p style="margin: 0; font-size: 11px; line-height: 1.45; color: {BODY}"><b style="color: {NAVY}">{e(a)}:</b> {e(b)}</p>' for a, b in o["boxes"]) + "</div>\n")
     foot = (f'<div style="display: flex; justify-content: space-between; gap: 24px; padding-top: 8px; border-top: 1px solid {RULE}">'
             f'<p style="margin: 0; font-size: 10px; line-height: 1.45; color: {MUTED}">Source: {e(o["foot"])}</p>'
             f'<p style="margin: 0; font-size: 10px; color: {MUTED}; white-space: nowrap">{DISCLAIMER}</p></div>\n')
     body = (f'<div style="width: 1200px; min-height: {o["h"]}px; box-sizing: border-box; background: #FFFFFF; {F}; color: {BODY}; display: flex; flex-direction: column">\n'
-            + head + f'<div style="padding: 24px 40px 24px; display: flex; flex-direction: column; gap: 20px">\n'
+            + head + '<div style="padding: 24px 40px 24px; display: flex; flex-direction: column; gap: 20px">\n'
             + _stat_strip(o["kpis"]) + cols + risks + notes + foot + "</div></div>")
     props = {"accent": {"editor": "color", "default": LIGHT, "options": [LIGHT, STEEL, "#C9D3DF"]}}
     return _dc(o["page_title"], body, props, 1200, o["h"])
