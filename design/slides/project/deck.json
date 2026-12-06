@@ -2,7 +2,7 @@
  "v": 5,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-06T07:42:42Z"
+  "at": "2026-12-06T09:19:42Z"
  },
  "lists": "css",
  "format": {
@@ -25,7 +25,8 @@
   "drivers",
   "scenarios",
   "recommendation",
-  "method"
+  "method",
+  "notice"
  ],
  "cover": "cover",
  "sections": {
